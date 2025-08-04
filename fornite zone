@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>FortniteZone - Tu Blog Oficial de Fortnite</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+  <style>
+    /* Fuentes y variables */
+    :root {
+      --primary: #5e27ff;
+      --secondary: #00d1ff;
+      --dark: #0a1423;
+      --light: #f0f8ff;
+      --accent: #ff3860;
+    }
+
+    @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Roboto:wght@400;700&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: var(--dark);
+      color: var(--light);
+      font-family: 'Roboto', sans-serif;
+      line-height: 1.6;
+      background-image: url('https://i.imgur.com/9ZpJYhL.jpg');
+      background-size: cover;
+      background-attachment: fixed;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-blend-mode: overlay;
+    }
+
+    header {
+      background: rgba(10, 20, 35, 0.9);
+      padding: 1rem 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 2px solid var(--secondary);
+    }
+
+    .logo {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--secondary);
+      text-shadow: 0 0 10px rgba(0, 209, 255, 0.7);
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 2rem;
+    }
+
+    nav a {
+      color: var(--light);
+      text-decoration: none;
+      font-weight: 700;
+      transition: 0.3s;
+      font-family: 'Orbitron', sans-serif;
+    }
+
+    nav a:hover {
+      color: var(--secondary);
+      text-shadow: 0 0 8px var(--secondary);
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 2rem auto;
+      padding: 0 2rem;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 3rem 1rem;
+      background: rgba(10, 20, 35, 0.8);
+      border-radius: 15px;
+      margin-bottom: 2rem;
+      box-shadow: 0 0 20px rgba(94, 39, 255, 0.5);
+    }
+
+    .hero h1 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 3rem;
+      color: var(--secondary);
+      margin-bottom: 1rem;
+      text-shadow: 0 0 15px rgba(0, 209, 255, 0.8);
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      max-width: 800px;
+      margin: 0 auto;
+      color: #ccc;
+    }
+
+    .section-title {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 2rem;
+      color: var(--primary);
+      margin: 2rem 0 1.5rem;
+      border-bottom: 3px solid var(--secondary);
+      padding-bottom: 0.5rem;
+      text-shadow: 0 0 10px rgba(94, 39, 255, 0.4);
+    }
+
+    .card {
+      background: rgba(15, 30, 50, 0.8);
+      border-radius: 10px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+      border: 1px solid rgba(94, 39, 255, 0.3);
+      transition: transform 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 20px rgba(0, 209, 255, 0.3);
+    }
+
+    .card h3 {
+      color: var(--secondary);
+      margin-bottom: 0.8rem;
+      font-family: 'Orbitron', sans-serif;
+    }
+
+    .card p {
+      color: #ddd;
+      margin-bottom: 1rem;
+    }
+
+    .code-box {
+      background: rgba(255, 56, 96, 0.15);
+      border: 2px dashed var(--accent);
+      padding: 1rem;
+      border-radius: 8px;
+      font-family: 'Orbitron', monospace;
+      color: var(--accent);
+      font-size: 1.1rem;
+      text-align: center;
+    }
+
+    .newsletter {
+      background: rgba(94, 39, 255, 0.2);
+      padding: 2rem;
+      border-radius: 15px;
+      text-align: center;
+      margin: 3rem 0;
+    }
+
+    .newsletter h3 {
+      color: var(--secondary);
+      margin-bottom: 1rem;
+      font-family: 'Orbitron', sans-serif;
+    }
+
+    .newsletter input {
+      padding: 0.8rem;
+      width: 70%;
+      border: none;
+      border-radius: 5px;
+      margin-right: 0.5rem;
+    }
+
+    .newsletter button {
+      padding: 0.8rem 1.5rem;
+      background: var(--accent);
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .newsletter button:hover {
+      background: #e0234e;
+      transform: scale(1.05);
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem;
+      margin-top: 3rem;
+      color: #888;
+      font-size: 0.9rem;
+      border-top: 1px solid #333;
+    }
+
+    footer a {
+      color: var(--secondary);
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-shadow: 0 0 5px var(--secondary);
+    }
+
+    @media (max-width: 768px) {
+      nav ul {
+        gap: 1rem;
+        flex-direction: column;
+        align-items: center;
+      }
+      .hero h1 {
+        font-size: 2rem;
+      }
+      .newsletter input {
+        width: 100%;
+        margin-bottom: 1rem;
+      }
+      .newsletter button {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Encabezado -->
+  <header>
+    <div class="logo">FortniteZone</div>
+    <nav>
+      <ul>
+        <li><a href="#inicio"><i class="fas fa-home"></i> Inicio</a></li>
+        <li><a href="#noticias"><i class="fas fa-newspaper"></i> Noticias</a></li>
+        <li><a href="#guias"><i class="fas fa-book"></i> Guías</a></li>
+        <li><a href="#codigos"><i class="fas fa-key"></i> Códigos</a></li>
+        <li><a href="#contacto"><i class="fas fa-envelope"></i> Contacto</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <div class="container" id="inicio">
+    <!-- Hero -->
+    <section class="hero">
+      <h1>🔥 Bienvenido a FortniteZone</h1>
+      <p>Tu blog oficial con todo sobre Fortnite: noticias, guías, skins, eventos y los mejores códigos promocionales.</p>
+    </section>
+
+    <!-- Noticias -->
+    <section id="noticias">
+      <h2 class="section-title">📢 Últimas Noticias</h2>
+      <div class="card">
+        <h3>Temporada 6: "La Era del Caos"</h3>
+        <p>¡La nueva temporada trae tormentas cambiantes, armas legendarias ocultas y un nuevo pase de batalla con skins épicas!</p>
+      </div>
+      <div class="card">
+        <h3>Actualización 27.10</h3>
+        <p>Mejoras de rendimiento en consolas y el nuevo modo "Dúos Invisibles" en eventos especiales.</p>
+      </div>
+    </section>
+
+    <!-- Guías -->
+    <section id="guias">
+      <h2 class="section-title">🧠 Guías y Estrategias</h2>
+      <div class="card">
+        <h3>¿Cómo ganar más partidas en solitario?</h3>
+        <p>Aprende los mejores spots de loot, rutas de aterrizaje y cómo leer el círculo como un pro.</p>
+      </div>
+      <div class="card">
+        <h3>Construcción avanzada en 2 segundos</h3>
+        <p>Combos de teclas, hotkeys y trucos de construcción rápida para sobrevivir en los enfrentamientos.</p>
+      </div>
+    </section>
+
+    <!-- Códigos -->
+    <section id="codigos">
+      <h2 class="section-title">🔑 Códigos Promocionales</h2>
+      <div class="card">
+        <h3>¿Qué son los códigos?</h3>
+        <p>Los códigos promocionales de Fortnite te permiten obtener recompensas oficiales como skins, emotes o V-Bucks.</p>
+        <p>¡Pero cuidado! No existen códigos para "10,000 V-Bucks gratis". Muchos sitios son estafas.</p>
+      </div>
+
+      <div class="card">
+        <h3>✅ Cómo canjear un código</h3>
+        <ol style="color: #ddd; margin-left: 1.5rem;">
+          <li>Ve a <a href="https://www.epicgames.com/redeem" target="_blank" style="color: var(--secondary);">epicgames.com/redeem</a></li>
+          <li>Inicia sesión con tu cuenta de Epic Games</li>
+          <li>Ingresa el código</li>
+          <li>¡Disfruta tus recompensas en Fortnite!</li>
+        </ol>
+      </div>
+
+      <div class="card">
+        <h3>🎁 Códigos Activos (Ejemplos reales pasados)</h3>
+        <div class="code-box">FORTNITE2024 → 50 V-Bucks</div>
+        <div class="code-box">SKYDANCE → Skin "Quantum"</div>
+        <div class="code-box">LEAGUE2023 → Emote "Danza del Campeón"</div>
+        <p style="font-size: 0.9rem; margin-top: 1rem; color: #aaa;">
+          <i class="fas fa-exclamation-triangle"></i> Estos códigos ya expiraron. Sigue nuestras redes para nuevos códigos oficiales.
+        </p>
+      </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="newsletter">
+      <h3>📩 Suscríbete al Newsletter</h3>
+      <p>Recibe códigos oficiales, guías exclusivas y concursos cada semana.</p>
+      <input type="email" placeholder="Tu correo electrónico" />
+      <button onclick="alert('¡Gracias por suscribirte a FortniteZone!')">Suscribirme</button>
+    </section>
+
+    <!-- Contacto -->
+    <section id="contacto">
+      <h2 class="section-title">📧 Sobre Nosotros</h2>
+      <div class="card">
+        <p>Somos un equipo de fanáticos de Fortnite desde la temporada 1. Nuestro objetivo es ayudarte a mejorar, mantenerte informado y divertirte más en el juego. ¡Gracias por visitarnos!</p>
+        <p><strong>📧 Correo:</strong> hola@fortnitezone.com</p>
+        <p><strong>📱 Instagram:</strong> @FortniteZoneOficial</p>
+        <p><strong>🎮 Twitch:</strong> /FortniteZoneLive</p>
+      </div>
+    </section>
+  </div>
+
+  <!-- Pie de página -->
+  <footer>
+    <p>© 2025 FortniteZone – Blog no oficial de Fortnite. Este sitio no está afiliado a Epic Games.<br>
+    Fortnite es una marca registrada de Epic Games, Inc.</p>
+  </footer>
+
+  <script>
+    // Efecto simple al hacer scroll
+    window.addEventListener('scroll', () => {
+      const hero = document.querySelector('.hero');
+      hero.style.opacity = 1 - window.scrollY / 500;
+    });
+  </script>
+
+</body>
+</html>
